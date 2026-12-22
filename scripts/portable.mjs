@@ -10,9 +10,10 @@ const style = page.match(/<link [^>]*href="([^"]+\.css)"[^>]*>/)
 if (!script || !style) throw Error('Expected one script and one stylesheet.')
 const js = await read(join('dist', script[1]))
 const css = await read(join('dist', style[1]))
-const notices = (await Promise.all(['react', 'react-dom', 'scheduler', '@fontsource-variable/inter']
+const dependencyNotices = (await Promise.all(['react', 'react-dom', 'scheduler', '@fontsource-variable/inter']
   .map(async (dependency) => dependency + '\n' + await read('node_modules/' + dependency + '/LICENSE'))))
   .join('\n\n')
+const notices = dependencyNotices + '\n\nJost\n' + await read('public/Jost-OFL.txt')
 await writeFile('dist/notices.txt', notices)
 const program = js.replace(/<\/script/gi, '<\\/script')
 page = page.replace(style[0], () => '<style>' + css + '</style>')

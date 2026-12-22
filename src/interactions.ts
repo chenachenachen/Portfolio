@@ -107,12 +107,14 @@ export function useInteractions() {
     lastHash.current = hash
     const title = current.section === 'projects'
       ? current.project?.title ?? 'Projects'
-      : current.section === 'about' ? 'About' : identity.role
+      : current.section === 'about' ? (current.studies ? 'Visual Studies' : 'About') : identity.role
     document.title = identity.name + ' — ' + title
     if (current.section === 'home') {
       if (previous.section !== 'home') {
         stage.current?.querySelector<HTMLElement>('.' + previous.section)?.focus({ preventScroll: true })
       }
+    } else if (current.section === 'about' && !current.studies && previous.section === 'about' && previous.studies) {
+      panel.current?.querySelector<HTMLAnchorElement>('a[href="#about/visual-studies"]')?.focus()
     } else if (current.section === 'projects' && !current.project &&
                previous.section === 'projects' && previous.project) {
       panel.current?.querySelector<HTMLAnchorElement>('a[href="#projects/' + previous.project.slug + '"]')

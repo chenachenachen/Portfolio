@@ -1,3 +1,4 @@
+
 // The approved drawing is a 1774 × 886 composition. Keep its intersections
 // in a single coordinate system, and place the text from the same endpoints.
 function arcHeight(u: number, crest: number, radius: number) {
@@ -52,7 +53,7 @@ export function compose({ width, height, signature }: Size, open: number, extens
 
   return {
     x, y, scale, rail, slope, diagonal, horizon, start, end, arc,
-    frameHeight,
+    width, height, frameHeight,
     name: { left: x(signatureX), top: y(nameY) },
     // Start point, endpoint, and hover state of signature-line
     blue: {
@@ -126,13 +127,20 @@ function Construction({ layout, open }: { layout: Composition; open: number }) {
   )
 }
 
-export default function Drawing({ layout, open }: { layout: Composition; open: number }) {
+export default function Drawing({ layout, open, catalog }: { layout: Composition; open: number; catalog: boolean }) {
   const { x, y, rail, horizon, end, arc, blue, projects, about } = layout
+  const right = x(1351.1)
+  const baseline = y(horizon)
+  const span = Math.min(right - blue.right, layout.width * 0.39)
+  const show = catalog && span >= 95 && baseline >= 30
+  // Leave a small gap between the two horizontal lines.
+  const finalStart = right - span * (544 / 600)
+  const start = show ? right - (right - finalStart) * open : right
   return (
     <svg className="drawing" aria-hidden="true">
       <line className="left-rail" x1={x(rail)} y1={y(62.5)} x2={x(rail)} y2={y(830 + open * 26)} />
       {open < 1 && <Construction layout={layout} open={open} />}
-      <line className="right-horizon" x1={x(1351.1)} y1={y(horizon)} x2={x(end)} y2={y(horizon)} />
+      <line className="right-horizon" x1={start} y1={y(horizon)} x2={x(end)} y2={y(horizon)} />
       <path className="main-arc" d={arc} />
       <polyline className="leader projects-line" points={projects.points.join(' ')} />
       <polyline className="leader about-line" points={about.points.join(' ')} />

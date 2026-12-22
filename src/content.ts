@@ -8,7 +8,9 @@ export const identity = {
 
 // Use public URLs only. Empty strings hide the corresponding links.
 export const urls = {
-  reviewFlowDemo: 'https://reviewflow-h5gp.onrender.com',
+  email: 'mailto:gilbertnyan@gmail.com',
+  github: 'https://github.com/chenachenachen',
+  reviewFlowDemo: 'https://reviewflow-demo-five.vercel.app/',
   reviewFlowGitHub: 'https://github.com/chenachenachen/ReviewFlow',
   flightGitHub: 'https://github.com/chenachenachen/xplane-bluesky-qt-overlay',
 }
@@ -28,8 +30,8 @@ export const projects: readonly Project[] = [
     slug: 'reviewflow',
     title: 'ReviewFlow',
     language: 'en',
-    summary: 'Requirements review platform for comparing revisions, managing approval workflows and tracking decision history.',
-    tools: 'TypeScript, React, Vite',
+    summary: 'Review requirements against their original sources, resolve conflicts and track which version is in effect.',
+    tools: 'TypeScript · React · Node.js · PostgreSQL',
     links: [
       { label: 'Live Demo', url: urls.reviewFlowDemo, external: true },
       { label: 'GitHub', url: urls.reviewFlowGitHub, external: true },
@@ -39,9 +41,9 @@ export const projects: readonly Project[] = [
     slug: 'railway-system',
     title: 'Railway Web Application',
     language: 'en',
-    summary: 'Custom web application for searching and reviewing railway records stored in a database.',
-    tools: 'Web development · Data retrieval · Database integration',
-    detail: 'The interface connected a search request to the underlying records. My work focused on how users entered a query and how the application presented the results. Client data and source code are omitted from this overview.',
+    summary: 'A custom web application for searching railway records and reviewing the results. I worked on both the frontend and backend.',
+    tools: 'JSP · JavaScript · CSS · MySQL',
+    detail: 'I was responsible for most of the frontend design and implementation, including the user flows, interface layout and interaction logic. I also contributed substantially to backend development, frontend–backend integration and database connectivity.',
     links: [
       { label: 'Project Overview', url: '#projects/railway-system', external: false },
     ],
@@ -60,9 +62,9 @@ export const projects: readonly Project[] = [
     slug: 'abyss-mirror',
     title: 'Abyss Mirror',
     language: 'en',
-    summary: 'Visual concept for a commercial installation in which scattered particles gradually form mathematical patterns.',
+    summary: 'A looping video installation concept for a quantitative trading firm’s lobby, part of a larger commercial proposal.',
     tools: 'Concept development · Generative visualization',
-    detail: 'The original proposal was a looping visual for a lobby. As particles fall into place, equations emerge from their motion. For a separate interactive prototype, I plan to explore how viewers could influence that transition in real time.',
+    detail: 'I developed Abyss Mirror as the visual component of a commercial proposal that could be submitted as part of a bid. The design calls for a continuous loop in which scattered particles gradually reveal mathematical patterns, then disperse again. The idea draws on the firm’s work of finding structure in seemingly random data.',
     links: [
       { label: 'View Concept', url: '#projects/abyss-mirror', external: false },
     ],

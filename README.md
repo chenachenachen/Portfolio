@@ -1,43 +1,37 @@
 # Jingxian Chen — Portfolio
 
-Personal portfolio showcasing my work in software engineering,
-interactive visualization, and human-centered interface design.
+[Visit the portfolio](https://jingxian-chen-portfolio.vercel.app/) · [Browse projects](https://jingxian-chen-portfolio.vercel.app/#projects)
 
-## Featured Projects
+A personal portfolio built with React, TypeScript, Vite and CSS. The geometric navigation draws on Wassily Kandinsky’s *Point and Line to Plane*.
 
-- **ReviewFlow** — Full-stack requirements review and approval workflow.
-- **Railway Web Application** — A web application for railway operations.
-- **Flight Simulator HUD** — Real-time air traffic visualization and simulation integration.
-- **Abyss Mirror** — Experimental generative visualization.
+## Selected work
 
-## Design
+- **[ReviewFlow](https://reviewflow-demo-five.vercel.app/)** — A full-stack application for reviewing requirements, resolving conflicts and tracking released versions. [Source code](https://github.com/chenachenachen/ReviewFlow)
+- **Railway Web Application** — A custom application for searching and reviewing railway records. I designed and built most of the frontend and contributed to the backend and database integration.
+- **[Flight Simulator HUD](https://github.com/chenachenachen/xplane-bluesky-qt-overlay)** — A real-time traffic display integrating BlueSky with X-Plane.
+- **Abyss Mirror** — A looping video installation concept for a quantitative trading firm’s lobby, developed as part of a commercial proposal.
 
-Inspired by the geometric compositions of Wassily Kandinsky,
-the interface explores simplicity through typography, lines, and motion.
+## Local development
 
-## Tech Stack
+Use Node.js 24 as specified in `.nvmrc`.
 
-React · TypeScript · Vite · CSS · Vitest
-
-## Getting Started
-
-```bash
+```sh
 npm ci
 npm run dev
 ```
 
-## Testing
+Open the URL printed by Vite. At the same address, open `/tests/sizes.html` to compare three mobile viewport sizes. Use Tab and Enter to navigate and Esc to return.
 
-```bash
+## Verification and build
+
+```sh
 npm test
-```
-
-## Production Build
-
-```bash
 npm run build
+npm run preview
 ```
 
-## Author
+Vitest checks navigation and layout calculations. The build runs TypeScript checks and generates the deployable site in `dist/` and an offline copy at `portable/Jingxian-Chen.html`.
 
-Jingxian Chen
+## Fonts
+
+Inter and Jost are bundled locally. Font license notices are included in the build.
