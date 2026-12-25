@@ -118,3 +118,14 @@
 @media (max-width: 679px) {
   #reading:has(.project-catalog) { width: 78% }
 }
+
+@media (min-width: 900px) and (hover: hover) {
+  .stage .project-catalog .catalog-link {
+    pointer-events: none;
+  }
+
+  .stage .catalog-link > .number,
+  .stage .catalog-link > .catalog-title {
+    pointer-events: auto;
+  }
+}

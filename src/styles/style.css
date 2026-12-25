@@ -77,6 +77,10 @@ a:focus-visible { outline: 1px solid var(--klein); outline-offset: 4px }
   stroke: var(--klein);
   stroke-width: var(--accent-weight);
 }
+.stage[data-view="home"] .signature-line,
+.stage[data-wave="true"] .signature-line {
+  stroke-width: clamp(1.2px, 0.11vw, 2.2px);
+}
 
 .signature, .nav-item {
   position: absolute;

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { identity } from './content'
+import { identity, projects } from './content'
 import type { DOMAttributes } from 'react'
 import { goBack, readView } from './navigation'
 
@@ -65,13 +65,17 @@ export function useInteractions() {
   const timer = useRef<number | undefined>(undefined)
   const lastHash = useRef(hash)
   const view = readView(hash)
+  const project = view.section === 'projects' ? view.project : undefined
+  const [active, setActive] = useState(project?.slug ?? projects[0].slug)
   const expanded = view.section !== 'home'
   const open = useProgress(expanded, reveal)
   const wave = useProgress(hovering || tapping || focusing, extension)
 
   useLayoutEffect(() => {
-    const page = stage.current!
-    const name = signature.current!
+    // Full-page projects unmount the drawing and its signature.
+    const page = stage.current
+    const name = signature.current
+    if (!page || !name) return
     const measure = () => setSize({
       width: page.clientWidth,
       height: page.clientHeight,
@@ -82,10 +86,14 @@ export function useInteractions() {
     observer.observe(page)
     observer.observe(name)
     return () => observer.disconnect()
-  }, [])
+  }, [project])
 
   useEffect(() => {
-    const change = () => setHash(location.hash)
+    const change = () => {
+      const next = readView(location.hash)
+      if (next.section === 'projects' && next.project) setActive(next.project.slug)
+      setHash(location.hash)
+    }
     const key = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       const current = readView(location.hash)
@@ -117,8 +125,9 @@ export function useInteractions() {
       panel.current?.querySelector<HTMLAnchorElement>('a[href="#about/visual-studies"]')?.focus()
     } else if (current.section === 'projects' && !current.project &&
                previous.section === 'projects' && previous.project) {
-      panel.current?.querySelector<HTMLAnchorElement>('a[href="#projects/' + previous.project.slug + '"]')
-        ?.focus({ preventScroll: true })
+      const link = panel.current?.querySelector<HTMLAnchorElement>('a[href="#projects/' + previous.project.slug + '"]')
+      link?.focus({ preventScroll: true })
+      link?.scrollIntoView({ block: 'nearest' })
     } else if (previous.section !== 'home' || hash) {
       panel.current?.focus({ preventScroll: true })
     }
@@ -137,5 +146,30 @@ export function useInteractions() {
     onFocus: e => setFocusing(e.currentTarget.matches(':focus-visible')),
     onBlur: () => setFocusing(false),
   }
-  return { stage, signature, panel, size, hash, view, expanded, open, wave, visible, signatureEvents }
+  return { stage, signature, panel, size, hash, view, active, setActive,
+    expanded, open, wave, visible, signatureEvents }
+}
+
+export function useRailwayModules() {
+  const [selected, setSelected] = useState(0)
+  const moduleEvents = (index: number): DOMAttributes<HTMLButtonElement> => ({
+    onPointerEnter: event => {
+      if (event.pointerType === 'mouse') setSelected(index)
+    },
+    onClick: () => setSelected(index),
+  })
+  return { selected, moduleEvents }
+}
+
+export function useCaseStudyHeading() {
+  const heading = useRef<HTMLHeadingElement>(null)
+  const backToTop = () => {
+    window.scrollTo(0, 0)
+    heading.current?.focus({ preventScroll: true })
+  }
+  useLayoutEffect(() => {
+    backToTop()
+    return () => window.scrollTo(0, 0)
+  }, [])
+  return { heading, backToTop }
 }

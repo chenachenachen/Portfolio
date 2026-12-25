@@ -43,8 +43,7 @@ export function Reading({ view, active, setActive }: { view: View } & Selection)
 
   if (view.project) {
     const { title, language, tools, summary, slug } = view.project
-    const status = slug === 'railway-system' ? 'Case study in progress'
-      : slug === 'abyss-mirror' ? 'Concept preview in progress' : null
+    const status = slug === 'abyss-mirror' ? 'Concept preview in progress' : null
     return (
       <article className="work-preview">
         {status && <p className="work-status">{status}</p>}
@@ -72,7 +71,7 @@ function ProjectLinks({ links = [] }: { links?: readonly Destination[] }) {
         <a key={url} href={url}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}>
-          {label} {['#projects/railway-system', '#projects/abyss-mirror'].includes(url) && <span className="work-hint">In progress</span>} <span aria-hidden="true">{external ? '↗' : '→'}</span>
+          {label} {url === '#projects/abyss-mirror' && <span className="work-hint">In progress</span>} <span aria-hidden="true">{external ? '↗' : '→'}</span>
         </a>
       ))}
     </div>

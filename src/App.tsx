@@ -1,14 +1,19 @@
-import { useState } from 'react'
 import './styles/expanded.css'
 import { identity } from './content'
 import Drawing, { compose } from './Drawing'
 import { useInteractions } from './interactions'
 import { linkFor } from './navigation'
 import { Reading } from './Reading'
+import { Railway } from './Railway'
 
 export default function App() {
-  const { stage, signature, panel, size, hash, view, expanded, open, wave, visible, signatureEvents } = useInteractions()
-  const [active, setActive] = useState(view.section === 'projects' ? view.project?.slug ?? 'reviewflow' : 'reviewflow')
+  const { stage, signature, panel, size, hash, view, active, setActive,
+    expanded, open, wave, visible, signatureEvents } = useInteractions()
+
+  if (view.section === 'projects' && view.project?.slug === 'railway-system') {
+    return <Railway project={view.project} />
+  }
+
   const catalog = view.section === 'projects' && !view.project
   const layout = compose(size, open, wave)
   const { name, projects, about } = layout

@@ -1,0 +1,296 @@
+/* The case study scrolls as a document, outside the fixed-height reading panel. */
+.stage.railway {
+  --rule: #c9cdd4;
+  --grey: #50555c;
+  --gutter: max(6.7vw, (100vw - 1410px) / 2);
+  height: auto;
+  padding: 0 var(--gutter);
+  overflow: clip;
+  font: 380 1rem/1.53 Inter, sans-serif;
+  letter-spacing: -.012em;
+}
+.railway :is(ol, dl, dd, figure) { margin: 0; padding: 0 }
+.railway ol { list-style: none }
+.railway button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.railway :is(a, button):focus-visible { outline: 1.5px solid var(--klein); outline-offset: 3px }
+.railway :is(header, footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: .94rem;
+}
+.railway :is(a, footer button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.railway :is(a, footer button):hover { color: var(--klein) }
+.railway a svg { fill: none; stroke: currentColor; stroke-width: 1.25 }
+.railway-header { padding-top: clamp(20px, 3vw, 54px) }
+.railway-header a:first-child {
+  position: relative;
+  align-items: baseline;
+  gap: 1.1rem;
+  padding-top: 6px;
+  font: 400 clamp(1.45rem, 2vw, 2rem)/1.2 var(--display);
+  letter-spacing: -.036em;
+}
+.railway-header a:first-child::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -13px calc(-1 * var(--gutter));
+  height: 2px;
+  background: var(--klein);
+}
+.railway-header span { font: 360 .95rem/1.4 Inter, sans-serif; letter-spacing: -.02em; color: #3c4047 }
+.railway footer { padding: 2rem 0 3rem }
+
+/* 01 · Project overview */
+.railway-hero {
+  display: flex;
+  align-items: center;
+  padding: clamp(84px, 7vw, 125px) 0 clamp(56px, 5.6vw, 104px);
+}
+.railway-intro { flex: 0 0 45%; z-index: 1 }
+.railway-kicker,
+.railway-kicker span { display: flex; align-items: center; gap: 13px }
+.railway-kicker { color: var(--klein); font-size: .81rem; font-weight: 470; letter-spacing: .035em }
+.railway-kicker span::before { content: ''; width: 40px; height: 1px; background: currentColor }
+.railway h1 {
+  margin: 1.7rem 0 1.55rem;
+  font-size: clamp(44px, 4.92vw, 82px);
+  line-height: 1.035;
+  font-weight: 355;
+  letter-spacing: -.066em;
+  white-space: pre-line;
+  outline: none;
+}
+.railway-intro p:last-child {
+  color: #34383e;
+  width: 92%;
+  max-width: 38ch;
+  font-size: clamp(1rem, 1.31vw, 1.31rem);
+  font-weight: 360;
+  line-height: 1.55;
+}
+.railway-train {
+  flex: none;
+  width: 72%;
+  margin-left: 3%;
+  overflow: visible;
+  fill: none;
+  stroke: #191e26;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.railway-train .train-rails { stroke-width: 1.1 }
+.railway-train .train-body { fill: #fff }
+.railway-train .train-outline { stroke-width: 2 }
+.railway-train .train-windscreen { fill: #e1e6ed }
+.railway-train .train-cab { fill: #e8ecf1 }
+.railway-train .train-stripe { fill: var(--klein); stroke: none }
+.railway-train rect { fill: #f3f5f8 }
+.railway .railway-meta {
+  display: grid;
+  grid-template-columns: 27% 19.5% 18% 1fr;
+  row-gap: 1rem;
+  padding: 1.55rem 0 1.65rem;
+  border-top: 1px solid var(--rule);
+}
+.railway-meta dt { margin-bottom: .28rem; font-size: 12px; color: var(--grey) }
+.railway-meta dd { font-size: clamp(14px, 1.08vw, 18px); font-weight: 410; text-wrap: balance }
+
+.railway h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin: clamp(62px, 8vw, 130px) 0 clamp(32px, 4vw, 70px);
+  font-size: clamp(26px, 3.8vw, 64px);
+  font-weight: 340;
+  letter-spacing: -.05em;
+  line-height: 1.14;
+}
+.railway h2 span { color: var(--klein); font-size: .85rem; letter-spacing: -.012em; white-space: nowrap }
+.railway h2 span::after {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  border-block: 1px solid;
+  width: 38px;
+  height: 4px;
+  margin-left: 12px;
+}
+.railway small {
+  display: block;
+  color: var(--klein);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: .65rem;
+}
+.railway section p { color: #484b50; line-height: 1.65 }
+
+/* 02 · Inside the platform */
+.railway-modules { display: grid; grid-template-columns: 37% 1fr; gap: 10%; align-items: start }
+.railway-modules button {
+  display: flex;
+  align-items: center;
+  gap: 1.6vw;
+  width: 100%;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  font-size: clamp(17px, 1.54vw, 26px);
+  font-weight: 370;
+  letter-spacing: -.03em;
+}
+.railway-modules button small { color: inherit; font-size: 12px; margin: 0 }
+.railway-modules button[aria-pressed=true] { color: var(--klein); border-color: currentColor }
+.railway-modules button[aria-pressed=true]::after { content: '→'; margin-left: auto }
+#railway-detail { max-width: 62ch; padding: 12px 0 }
+#railway-detail p { color: #242629; margin: 10px 0 28px }
+#railway-detail p:first-of-type {
+  font-size: clamp(21px, 1.8vw, 30px);
+  letter-spacing: -.026em;
+  line-height: 1.4;
+}
+
+/* 03 · System architecture. Station centres follow the paired tracks in the SVG. */
+.railway-map {
+  --track-height: 310px;
+  --main-line: 59.04%;
+  --branch-line: 35.96%;
+  position: relative;
+  color: var(--grey);
+  font-size: 14px;
+}
+.railway-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: var(--track-height);
+  overflow: visible;
+  fill: none;
+  stroke: var(--klein);
+  pointer-events: none;
+}
+.railway-map path:last-child { stroke: #555 }
+.railway-map ol { position: relative; height: var(--track-height); z-index: 1 }
+.railway-map li {
+  position: absolute;
+  top: var(--main-line);
+  width: 20%;
+  padding-top: 28px;
+  text-align: center;
+  line-height: 1.3;
+  --station-color: #555;
+}
+.railway-map li[data-involved=true] { --station-color: var(--klein) }
+.railway-map strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: clamp(15px, 1.24vw, 22px);
+  font-weight: 420;
+  color: var(--station-color);
+}
+.railway-map li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--station-color);
+  border-radius: 50%;
+  background: white;
+}
+@media (width > 900px) {
+  .railway-map li:nth-child(1) { left: -2% }
+  .railway-map li:nth-child(2) { left: 16% }
+  .railway-map li:nth-child(3) { left: 40%; --main-line: var(--branch-line) }
+  .railway-map li:nth-child(4) { left: 64% }
+  .railway-map li:nth-child(5) { left: 83% }
+  .railway-map li:is(:nth-child(2), :nth-child(3), :nth-child(5)) {
+    top: auto;
+    bottom: calc(100% - var(--main-line));
+    padding: 0 0 27px;
+  }
+  .railway-map li:is(:nth-child(2), :nth-child(3), :nth-child(5))::before { top: 100% }
+}
+.railway-map figcaption { line-height: 1.65 }
+
+/* 04 · My contribution */
+.railway .railway-contributions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  padding-bottom: 6rem;
+}
+.railway-contributions li { border-top: 1px solid var(--rule); padding-top: 15px }
+.railway-contributions h3 {
+  margin: 22px 0 12px;
+  font-size: clamp(20px, 1.65vw, 28px);
+  font-weight: 420;
+  line-height: 1.3;
+  letter-spacing: -.03em;
+}
+
+@media (max-width: 1000px) {
+  .stage.railway { --gutter: 5vw }
+  .railway-intro p:last-child { font-size: .98rem }
+  .railway .railway-meta { grid-template-columns: 25% 19% 16% 1fr }
+}
+@media (max-width: 900px) {
+  .railway-modules { grid-template-columns: 40% 1fr; gap: 6% }
+  .railway-map svg { display: none }
+  .railway-map ol { display: grid; gap: 26px; height: auto; margin-bottom: 30px }
+  .railway-map ol::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 32px;
+    left: 10px;
+    width: 4px;
+    border-inline: 1px solid #888;
+  }
+  .railway-map li { position: relative; top: auto; width: auto; padding: 0 0 0 44px; text-align: left }
+  .railway-map li::before { top: 10px; left: 13px }
+  .railway .railway-contributions { grid-template-columns: 1fr; gap: 24px }
+  .railway-contributions h3 { margin: 6px 0 }
+}
+@media (max-width: 780px) {
+  .stage.railway { --gutter: 6vw }
+  .railway-header a:first-child { font-size: 1.32rem }
+  .railway-header span { display: none }
+  .railway-header a:last-child { gap: .45rem; font-size: .85rem }
+  .railway-hero { display: block; padding: 4.2rem 0 1.6rem }
+  .railway h1 { font-size: clamp(2.16rem, 10vw, 3.35rem); margin: 1.16rem 0 1.25rem }
+  .railway-intro p:last-child { width: 100%; max-width: 39ch; font-size: 1rem }
+  .railway-train { display: block; width: 126%; margin: 12px 0 0 }
+  .railway .railway-meta { grid-template-columns: 55% 45%; padding: 1.15rem 0 }
+  .railway-meta > div:nth-child(3) { grid-area: 2 / 2 }
+  .railway-meta > div:last-child { grid-area: 2 / 1; padding-right: .75rem }
+  .railway-meta dt { margin: 0 }
+}
+@media (max-width: 750px) {
+  .railway h2 { gap: 10px }
+  .railway h2 span::after { width: 14px; margin-left: 5px }
+  .railway-modules { display: block }
+  .railway-modules [role=group] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px }
+  .railway-modules button { min-height: 60px; padding: 8px 0; font-size: 15px; line-height: 1.25 }
+  .railway-modules button small,
+  .railway-modules button[aria-pressed=true]::after { display: none }
+  #railway-detail { border-top: 1px solid var(--rule); margin-top: 15px }
+}
